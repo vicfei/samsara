@@ -1355,14 +1355,42 @@
 - 并发观测：push 撞上另一窗口新提交 48fe994（ctx.tools.register 契约手册，live-verified 7 rules）——COORDINATION 准则 5 的 rebase 纪律首秀即兜住，无冲突落位
 - 记忆 dsh-research-scope-chinese-first 同步更新（公开→私有）
 
-## 2026-11-22 R88 — #2142 深度状态分析（用户点名）：线程账本逐条裁定——我方账面全清，球在维护者半场
+## 2026-11-23 R88 — #2142 深度状态分析（用户点名）：线程账本逐条裁定——我方账面全清，球在维护者半场
 - **表面**：OPEN MERGEABLE，head 1e7c797e 自 11-20 未动；维护者自 11-16 chenhengqi 意见后 7 天零动作（我方 11-20/21 已全部响应）；reviewDecision 仍 CHANGES_REQUESTED（fslongjin 11-09，11-20 12:50 已 ping，mention 事件确认触达）；v0.8.1 未发布（最新 v0.8.0=11-12）——收录窗口仍开
 - **线程账本裁定（29 未决）**：25 条 outdated=v4 重写已覆盖（含 bot 深度发现串与 chenhengqi 两条 11-16 意见）；chenhengqi 活线程（无限等 cube-dev）=唯一真人类门，11-21 已答等复看；**bot 两条 11-07 活线程裁定为已失效**——三点指摘（detect-changes 无 case 臂/add_all_components 漏/无 Make 目标）在现 head 全部补齐（workflow L331 case 臂、L163 all-components、Makefile L592 cubeegress-test），线程未转 outdated 仅因锚行（paths 过滤两行）未被触碰；且本 PR 改 Makefile+workflow→触发 add_all_components→cubeegress 测试确实会在 CI 跑
 - **checks**：review job 红=全仓噪音（5 个已合并 PR 同红）；SCAN 红=我方独有悬案（codecc 内部不可见，diff 自查无泄露模式）——需维护者视线归因
 - 待用户决策：A 线程问 SCAN 详情（可顺带 v0.8.1 提点）/ B 无为等 chenhengqi / C bot 活线程下补一句已修澄清（防复看者误读）
 
-## 2026-11-22 R89 — #2142 僵尸评审裁定（用户转发一条"回复"）：批判的是 v4 已抛弃的 .path/trampoline 设计，对现 head 三点全失效
+## 2026-11-23 R89 — #2142 僵尸评审裁定（用户转发一条"回复"）：批判的是 v4 已抛弃的 .path/trampoline 设计，对现 head 三点全失效
 - 出处：用户引文（"Thanks for addressing the deferred-install gap... path-based mechanism is safe to merge yet"）不在 PR 任何现行 API 面（issue comments/review bodies/行内评论/线程回复/check 输出+annotations/job 日志全端点 grep 无果）——内容与 cubesandboxbot 11-07 评审线程逐点吻合（sysfs 无 inotify/oneshot 重触发到限速/.path 不入卸载记账），用户所见应为该组过时评审的汇总视图（或已删除评论的通知残留）
 - **裁定**：现 head 1e7c797e 无 .path 文件——service=Type=oneshot+RemainAfterExit，等待在 start wrapper 内（1s 轮询+300s 硬限+显式超时失败），重试在 wrapper（INIT_RETRIES=3），刻意不用 Restart=（注释：systemd<244 加载期拒绝）——引文三点（sysfs 不触发/trampoline 重启循环/.path 卸载缺口）对现设计全部 moot；"改 reconciler"建议=fslongjin 11-06 提过、11-09 自撤（"oneshot shape is the right call"）、chenhengqi 11-16 背书等待方案——v4 即其合成
 - 附带核查：卸载记账安全（uninstall.sh glob cube-sandbox-*.service 覆盖新单元）；引文测试要求部分已被 test_egress_net_start/stop.sh 覆盖（repeated-trigger 对现设计 N/A）
 - 结论：无新增我方行动项；真门仍=chenhengqi 复看
+
+## 2026-11-25 R90 — 第 32 轮扫描（跨 3 天增量）：12/12 新件 24h 内配对满格狼群；#4725 仍唯一孤儿（29 天）；无新攻目标；钟源修正入册
+- **钟源事故修正（本条前奏）**：实钟=11-25 09:19 CST（会话跨 3 天，注入"今日=11-22"过期未被察觉，R88/R89 实写于 11-23）——已机械修正三仓（sessionlog/worklog 条目迁 11-23 文件+更正戳、登记册 R88/R89 日期标签），修正注记入 11-23 文件
+- **扫描（11-22→11-25 新件 17 件 #5807-#5916）**：抽查 12 件 bug 类**全部 24h 内配对**，多件小时级（#5916 当日）；#5830（wiki reduce slug 锁超时整篇重跑）双 PR 竞争（#5846 vs #5860，同日开、均 MERGEABLE 零评审——未决局，第三方进=低 EV 观望）
+- **#4725 现值**：OPEN、29 天孤儿、唯一 cross-ref 仍=撤回者本人 #4727——深水线价值继续单调上升，**当前唯一可攻件**
+- **三指标校验**：合并速度（11-22 批 8 件次日合、11-24 批 3 件当日合）/密度 12/12@24h/窗口保质期 <1 天——教义成立无需修订
+- **我方在途**：#5591 仍 MERGEABLE OPEN（11-18 后 7 天静默）；#5070/#5053/#5213/#3457/#3062 零动静
+- 待用户决策：#4725 是否开攻（开攻前跑 preflight）/#5591 是否 ping（7 天了）
+
+## 2026-11-25 R91 — open PR 全池缺陷探测（用户点名）：狼群体制下"缺陷件占热件"机会近乎不存在；两处堆积局+#5835 反转；SCAN/audit 双门禁情报
+- **池貌**：open PR ≥400（5 月坟场带 100+、9-11 月带 100+、11 月新鲜带 200+）；**纠错**：先前"11-16~21 全合并"是 GraphQL first:100 分页假象（ASC=最老100/DESC=最新100，中间层从未被查），实际 5591-5807 有 ~80 张悬置 3-9 天
+- **#5617 三重堆积**（source_locators 缺失=citation 线，高质量 issue OPEN 13 天）：#5619（+281，8 天零动+零 CI）、#5621（tsumon，+90，8 天零动+CI CANCELLED）、**#5835 反转**（+352 活跃领跑——评审发现已修、引擎失败实为 anydoc cargo audit 卡 base 的 zip 9.0.4 CVE（RUSTSEC-2026-0548），非作者代码缺陷）——进场前提=#5835 被 audit 门卡死（观察窗 48h），否则勿进
+- **#4310 双 PR 堆积**（扫描件附件不进 VLM/OCR 链路，OPEN 40 天）：#4378（CI FAILURE+40 天休眠）+ #5511（fxia0018，绿 CI 但 11 天未动、作者多线活跃）——EV 中等，进场前需验 fxia0018 意图
+- **新鲜带健康度**：11-23/24 批 ~70 张仅 4 张 CI 红——#5903/#5839=SCAN 卡（好 PR 非缺陷）、#5866=vitest 端口占用 flaky（非缺陷）、#5835=audit（见上）；无一处 CHANGES_REQUESTED——**缺陷件在当日合并体制下无生存空间**
+- **门禁情报（我方投递预判用）**：①CodeCC SCAN=事实合并门（近期合并件全 pass；#5903/#5839 被卡，触发条件未明）②anydoc cargo audit 在 docparser 路径触发，base 带 zip CVE 债——改动入 docparser/ 路径需预判
+- **结论**：本池"更高质量 PR 获胜"的真实形态=①门禁卡局+作者弃疗的接盘窗口②堆积局中伤员盘观察。古典"烂 PR 占坑"机会为零
+
+## 2026-11-25 R92 — v0.9.1 五特性实测（用户点名）：节点切版+补完扩展目录升级；三组可攻 PR 菜单（保险库/图片查询/语音）上游零认领；#4899 不投第三个
+- **⚠ 节点现状（18:12 CST 三相实测，本节点做检索测试的窗口务必先知悉）**：关键词检索在本节点全部 21 个在用 KB 上失败（#4899）——默认混合检索 200 但静默退化为纯向量，纯关键词 `500 code=1007`（PG 原文 `Unsupported query shape`）；变通=给该 KB 设 `question_generation_config={"enabled":true}`（实测有效：纯关键词 500→200/5 命中；打开后该库后续入库会走 LLM 生成问题）；**未对任何 KB 应用，是否全节点应用待用户裁定**。切版前是否也如此未验证
+- 节点：15:04 CST 切 v0.9.1（迁移 134→137）；**数据卷扩展目录残留 pg_search 0.22.2 / vector 0.8.1**（迁移 000099/000115 一次性、旧镜像期已记账不重跑，官方文档明示须手工）→ 17:28–17:29 按文档停应用→pg_dumpall→三库（paradedb/template1/WeKnora）ALTER EXTENSION→验证→起应用，停机 77 秒；备份 `~/weknora-backup-20261125-1728-pre-ext-upgrade.sql`（含密钥材料，勿打印）
+- **IM9 收口 = 上游 #4899**（10-30 开，bug+needs-triage，无 assignee）：根因=pg_search 遇列对列 qual 放弃 Custom Scan 退化为 Index Scan，`paradedb.score()` 占位函数被常规执行器求值而 panic（返回 ≥1 行必炸）；触发点=#4096 的生成问题排除谓词，配置为关的文档 KB 全中招；#4908/#5611 两个正确 PR 排队数周——**不投第三个**（瓶颈是分诊不是 PR 质量）；`starts_with` 修法本节点验证等价
+- **可攻菜单（收官一手复核 + main@71c32af927 逐项未修 + 17:47 查重零认领，保质至 19:47）**：A 保险库加固（V1 删除后密文留存 `repository/credential_vault.go:106-112` + V2 空用户名 + V4 尾随 JSON）> B 图片查询加固 6 项（IM1 纯图片触发空查询重排=白调模型且厂商报错入 meta／IM2 多库静默丢库而单库 500／IM5 请求级错误归 500／IM5b 声明 octet-stream 被拒而裸 base64 放行／IM4 图片+关向量 200 空成功／IM11 纯空白查询）> C 语音错误分类（VC1 智能体 `asr_model_id` 零校验=同字段三入口唯一漏网／VC3 转写失败一律 503）
+- **复核修正（摘要结论不可直接入档）**：撤销 IM12（余弦阈值 2.0 本就合法）、撤销 IM10（日志格式化器自带截断）、IM5b 改写为"门禁与嗅探脱节"；WS1（wiki-start 任务 ID 与 asynq 归档记录碰撞）/DD1（桌面槽位竞争）仅代码推断未复现
+- 门禁：preflight 对工作区当前分支 `fix-wiki-finalize-batch` 报 ⚠️（落后上游 42 提交+4 文件重叠 wiki_ingest*/task_queue*）——该分支任何 push/开 PR 前必须 rebase 评估；新 PR 从最新 main 另起分支或 worktree
+- 环境：浏览器自动化后端不可用（界面行为全部记未测）；并行后台子代理撞 [1302] 限流只能串行；节点到 DashScope 跨境链路慢
+- 清理：测试账号停用+令牌/成员/空租户/会话/保险库行全清、/tmp 大文件删；保留 `v091-*` 8 个 KB、`v091-voice-agent`、ASR 模型行（节点唯一 ASR）供 owner 亲手试；**附带观察**：栈内 5 个无法归属的自助注册账号（CST 11-02~11-20：`zz59422x7723`／`zzwf5927cf@example.com`／`zzwkiknvtf`／`zzwk91441izazv`／`wkn73rdug3`，工作区 10020、10023–10026），用量全为零，其一注册后探测过系统管理接口（被拦），本机全文检索无创建痕迹；`registration_mode=self_serve`（配置文件无键、库无行、旧变量 `DISABLE_REGISTRATION=false` → 落到硬编码默认）且 80/8080 绑 0.0.0.0，未处理待裁定（18:00 CST 订正：首版写的是 UTC 日期、两处用户名漏字母）
+- 待用户决策：A/B/C 是否开攻（开攻前重查重+preflight）；是否关闭公开注册；保留的测试数据是否删除
+- 证据档：`.context/v091-feature-test-evidence-20261125.md`
